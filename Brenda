@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#091426">
+<title>7 meses de nós</title>
+<style>
+:root {
+--bg:#081323;
+--card:#10223a;
+--line:#263b59;
+--text:#edf3fb;
+--muted:#a9b8cc;
+--blue:#9bb9df;
+--blue2:#6f91bd;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -15%,#1d3554 0,transparent 48%),var(--bg);
+color:var(--text);
+font-family:Georgia,"Times New Roman",serif;
+line-height:1.65
+}
+a{color:inherit}
+.wrap{width:min(940px,90%);margin:auto}
+header{
+padding:25px 0;
+display:flex;
+justify-content:space-between;
+border-bottom:1px solid #ffffff14;
+font:12px Arial,sans-serif;
+letter-spacing:.15em;
+color:var(--blue)
+}
+.hero{
+min-height:75vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding:75px 0
+}
+.kicker,.no{
+font:10px Arial,sans-serif;
+letter-spacing:.22em;
+text-transform:uppercase;
+color:var(--blue)
+}
+h1{
+font-size:clamp(48px,9vw,88px);
+line-height:.99;
+font-weight:normal;
+letter-spacing:-.05em;
+margin:22px 0
+}
+h1 span,.end em{color:var(--blue);font-style:italic}
+.hero p,.intro{
+max-width:650px;
+color:var(--muted);
+font-size:18px
+}
+.pill{
+border:1px solid var(--line);
+border-radius:99px;
+padding:9px 15px;
+color:#d2deed;
+font:11px Arial,sans-serif;
+letter-spacing:.1em;
+width:max-content
+}
+.scroll{
+margin-top:55px;
+color:#8298b7;
+font:10px Arial,sans-serif;
+letter-spacing:.2em
+}
+section{padding:58px 0;border-top:1px solid #ffffff12}
+h2{
+font-size:clamp(29px,5vw,43px);
+font-weight:normal;
+line-height:1.13;
+margin:12px 0 20px
+}
+.callout,.funny{
+margin:28px 0;
+padding:22px 25px;
+border-left:2px solid var(--blue2);
+background:linear-gradient(90deg,#162b46aa,transparent);
+color:#dbe5f2;
+font-size:19px;
+font-style:italic
+}
+.gallery{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:15px;
+margin-top:28px
+}
+.post{
+grid-column:span 2;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+overflow:hidden
+}
+.post:nth-child(2),.post:nth-child(5){
+transform:translateY(20px)
+}
+.post.wide{grid-column:span 3}
+.photo{
+aspect-ratio:4/5;
+background:linear-gradient(145deg,#1c3554,#0c192b);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:18px;
+color:#b7c9e1
+}
+.photo b{
+display:block;
+font:10px Arial,sans-serif;
+letter-spacing:.2em;
+margin-bottom:8px;
+color:#91a9c9
+}
+.post-foot{
+padding:11px 13px;
+font:11px Arial,sans-serif;
+display:flex;
+justify-content:space-between;
+color:#c4d1e2
+}
+.post-foot small{color:#7f96b6}
+.story{
+max-width:700px;
+color:#d7e0ec;
+font-size:18px
+}
+.story p{margin:0 0 19px}
+.story em{color:var(--blue);font-style:normal}
+.funny{
+border:1px solid var(--line);
+border-left:2px solid var(--blue2);
+border-radius:10px;
+font-style:normal
+}
+.funny small{
+display:block;
+color:var(--blue);
+font:10px Arial,sans-serif;
+letter-spacing:.17em;
+text-transform:uppercase
+}
+.funny strong{font-size:19px;font-weight:normal}
+.songs{
+display:grid;
+gap:12px;
+margin-top:25px
+}
+.song{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 17px;
+border:1px solid var(--line);
+border-radius:12px;
+background:#0e1d31;
+text-decoration:none
+}
+.song:hover{border-color:var(--blue2)}
+.song-icon{
+width:42px;
+height:42px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:#1b3453;
+color:#dbe8f8;
+font:20px Arial
+}
+.song-info{flex:1}
+.song-info b{
+display:block;
+font-size:16px;
+font-weight:normal
+}
+.song-info small{
+color:var(--muted);
+font:11px Arial,sans-serif
+}
+.arrow{color:var(--blue);font:20px Arial}
+.end{text-align:center;padding:80px 0}
+.end p{
+color:var(--muted);
+max-width:520px;
+margin:15px auto
+}
+.signature{
+color:var(--blue);
+font-style:italic;
+font-size:22px;
+margin-top:28px
+}
+footer{
+text-align:center;
+padding:18px;
+border-top:1px solid #ffffff12;
+color:#7086a4;
+font:10px Arial,sans-serif;
+letter-spacing:.12em
+}
+@media(max-width:650px){
+.hero{min-height:68vh;padding:60px 0}
+.gallery{grid-template-columns:repeat(2,1fr);gap:11px}
+.post,.post.wide{grid-column:span 1}
+.post:nth-child(2),.post:nth-child(5){transform:none}
+.post:nth-child(7){
+grid-column:span 2;
+width:calc(50% - 6px);
+justify-self:center
+}
+.intro,.story{font-size:16px}
+section{padding:46px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<span>UM ARQUIVO NOSSO</span>
+<span>16.05 — 16.12 · 7 MESES</span>
+</header>
+
+<main>
+
+<section class="hero" style="border:0">
+<div class="kicker">para o Cassiano, com carinho</div>
+<h1>7 meses<br><span>de nós.</span></h1>
+<p>Duas pessoas que não estavam procurando nada demais e, olha só, acabaram encontrando tanta coisa uma na outra.</p>
+<div class="pill">16 DE MAIO · 16 DE DEZEMBRO</div>
+<div class="scroll">CONTINUA ↓</div>
+</section>
+
+<section>
+<div class="no">01 / COMO FOI QUE ISSO ACONTECEU?</div>
+<h2>Olha a situação<br>em que a gente se meteu.</h2>
+<p class="intro">A gente começou sem grandes planos, sem imaginar muita coisa. E agora são sete meses de histórias, conversas, risadas, saudade, companhia e de alguém que virou parte dos meus dias.</p>
+<div class="callout">Sete meses é bastante tempo pra duas pessoas que, inicialmente, não queriam nada. Acho que a gente não calculou direito.</div>
+</section>
+
+<section>
+<div class="no">02 / REGISTROS IMPORTANTES</div>
+<h2>Algumas provas<br>de que isso aconteceu.</h2>
+<p class="intro">Sete espaços reservados para alguns dos nossos registros favoritos. Porque aparentemente a gente tem documentação desse acontecimento todo.</p>
+
+<div class="gallery">
+
+<article class="post">
+<div class="photo"><div><b>REGISTRO 01</b>coloque nossa foto aqui</div></div>
+<div class="post-foot"><span>um dia nosso</span><small>01 / 07</small></div>
+</article>
+
+<article class="post">
+<div class="photo"><div><b>REGISTRO 02</b>coloque nossa foto aqui</div></div>
+<div class="post-foot"><span>mais uma memória</span><small>02 / 07</small></div>
+</article>
+
+<article class="post">
+<div class="photo"><div><b>REGISTRO 03</b>coloque nossa foto aqui</div></div>
+<div class="post-foot"><span>nós dois</span><small>03 / 07</small></div>
+</article>
+
+<article class="post wide">
+<div class="photo"><div><b>REGISTRO 04</b>coloque nossa foto aqui</div></div>
+<div class="post-foot"><span>arquivo favorito</span><small>04 / 07</small></div>
+</article>
+
+<article class="post wide">
+<div class="photo"><div><b>REGISTRO 05</b>coloque nossa foto aqui</div></div>
+<div class="post-foot"><span>mais um capítulo</span><small>05 / 07</small></div>
+</article>
+
+<article class="post">
+<div class="photo"><div><b>REGISTRO 06</b>coloque nossa foto aqui</div></div>
+<div class="post-foot"><span>um registro qualquer</span><small>06 / 07</small></div>
+</article>
+
+<article class="post">
+<div class="photo"><div><b>REGISTRO 07</b>coloque nossa foto aqui</div></div>
+<div class="post-foot"><span>e ainda tem mais</span><small>07 / 07</small></div>
+</article>
+
+</div>
+</section>
+
+<section>
+<div class="no">03 / UMA COISA QUE EU QUERIA TE DIZER</div>
+<h2>Obrigada por ser<br>um namorado tão bom.</h2>
+
+<div class="story">
+<p>Eu queria aproveitar esses sete meses pra te agradecer. Pelo namorado que você é, pelo carinho, pelo cuidado e por esse seu jeito protetor que me faz sentir amada e acolhida.</p>
+
+<p>Gosto de saber que tenho alguém que se importa comigo nos detalhes, que está presente e que demonstra, do jeito dele, que eu posso contar com ele. Talvez você nem perceba todas as pequenas coisas que faz, mas eu percebo. E valorizo muito cada uma delas.</p>
+
+<p>Quero que você continue sendo esse homem carinhoso, cuidadoso e companheiro. Que nunca perca esse seu jeito, nem a vontade de construir coisas bonitas comigo. E espero também continuar sendo alguém que te faz bem, que te apoia e que torna seus dias um pouco melhores.</p>
+
+<p>Não espero que a gente seja perfeito, nem que todos os dias sejam iguais. Só quero que a gente continue escolhendo estar aqui, conversando, aprendendo, rindo das nossas besteiras e cuidando um do outro.</p>
+
+<p><em>Obrigada por esses sete meses. Gosto muito de você e gosto ainda mais de quem a gente vem se tornando junto.</em></p>
+</div>
+
+<div class="funny">
+<small>OBSERVAÇÃO IMPORTANTE</small>
+<strong>Não era pra querer nada e agora tem até site. A situação saiu um pouquinho do controle.</strong>
+</div>
+</section>
+
+<section>
+<div class="no">04 / TRILHA SONORA DOS ENVOLVIDOS</div>
+<h2>Algumas músicas<br>que também contam.</h2>
+<p class="intro">Porque tem sentimento que a gente explica melhor quando coloca uma música pra tocar.</p>
+
+<div class="songs">
+
+<a class="song" href="https://www.youtube.com/results?search_query=Pitty+Equalize+clipe+oficial" target="_blank" rel="noopener noreferrer">
+<div class="song-icon">♫</div>
+<div class="song-info"><b>Equalize — Pitty</b><small>Essa tem um significado especial pra mim.</small></div>
+<div class="arrow">↗</div>
+</a>
+
+<a class="song" href="https://www.youtube.com/results?search_query=MC+Kevin+Sentimento" target="_blank" rel="noopener noreferrer">
+<div class="song-icon">♫</div>
+<div class="song-info"><b>Sentimento — MC Kevin</b><small>Mais uma da nossa trilha sonora.</small></div>
+<div class="arrow">↗</div>
+</a>
+
+<a class="song" href="https://www.youtube.com/results?search_query=Me+Chamando+de+Paix%C3%A3o+m%C3%BAsica" target="_blank" rel="noopener noreferrer">
+<div class="song-icon">♫</div>
+<div class="song-info"><b>Me Chamando de Paixão</b><small>Também não podia ficar de fora.</small></div>
+<div class="arrow">↗</div>
+</a>
+
+</div>
+</section>
+
+<section class="end">
+<div class="no">05 / POR ENQUANTO É ISSO</div>
+<h2>Que a gente continue sendo <em>nós.</em></h2>
+<p>Com carinho, parceria, paciência, nossas piadas que provavelmente só a gente entende e muitos outros momentos pra guardar.</p>
+<div class="signature">felizes 7 meses. ♡</div>
+<p style="font-size:12px">feito por mim, especialmente pra você.</p>
+</section>
+
+</main>
+</div>
+<footer>UM PEQUENO ARQUIVO DE NÓS DOIS · 16.12</footer>
+</body>
+</html>
